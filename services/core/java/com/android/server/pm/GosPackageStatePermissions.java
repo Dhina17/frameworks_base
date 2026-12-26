@@ -24,6 +24,7 @@ import java.util.Objects;
 import static android.content.pm.GosPackageStateFlag.ALLOW_ACCESS_TO_OBB_DIRECTORY;
 import static android.content.pm.GosPackageStateFlag.ALLOW_CLIPBOARD_READ;
 import static android.content.pm.GosPackageStateFlag.ALLOW_CLIPBOARD_READ_NON_DEFAULT;
+import static android.content.pm.GosPackageStateFlag.BLOCK_FRONT_CAMERA;
 import static android.content.pm.GosPackageStateFlag.BLOCK_NATIVE_DEBUGGING;
 import static android.content.pm.GosPackageStateFlag.BLOCK_NATIVE_DEBUGGING_NON_DEFAULT;
 import static android.content.pm.GosPackageStateFlag.BLOCK_NATIVE_DEBUGGING_SUPPRESS_NOTIF;
@@ -151,6 +152,7 @@ class GosPackageStatePermissions {
                 ALLOW_CLIPBOARD_READ_NON_DEFAULT,
                 ALLOW_CLIPBOARD_READ,
                 SUPPRESS_CLIPBOARD_ACCESS_DENIAL_NOTIF,
+                BLOCK_FRONT_CAMERA,
         };
         builder()
                 .readWriteFlags(settingsReadWriteFlags)

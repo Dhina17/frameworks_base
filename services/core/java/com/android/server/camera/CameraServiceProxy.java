@@ -41,8 +41,10 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
+import android.content.pm.PackageManagerInternal;
 import android.content.pm.ParceledListSlice;
 import android.content.res.Configuration;
+import android.ext.settings.app.AswBlockFrontCamera;
 import android.graphics.ImageFormat;
 import android.graphics.Rect;
 import android.hardware.CameraExtensionSessionStats;
@@ -105,6 +107,7 @@ import com.android.server.ServiceThread;
 import com.android.server.SystemService;
 import com.android.server.am.StackTracesDumpHelper;
 import com.android.server.lights.LightsManager;
+import com.android.server.pm.pkg.AndroidPackage;
 import com.android.server.utils.Slogf;
 import com.android.server.wm.WindowManagerInternal;
 
@@ -1002,6 +1005,24 @@ public class CameraServiceProxy extends SystemService
             } finally {
                 Binder.restoreCallingIdentity(ident);
             }
+        }
+
+        @Override
+        public boolean isFrontCameraBlocked(int uid) {
+            if (Binder.getCallingUid() != Process.CAMERASERVER_UID) {
+                Slog.e(TAG, "Calling UID: " + Binder.getCallingUid()
+                        + " doesn't match expected camera service UID!");
+                return false;
+            }
+            var pmi = LocalServices.getService(PackageManagerInternal.class);
+            // GosPackageState is the same for all packages in a sharedUid
+            AndroidPackage pkg = pmi.getPackage(uid);
+            if (pkg == null) {
+                // not expected for app UIDs, block to be safe
+                return UserHandle.getAppId(uid) >= Process.FIRST_APPLICATION_UID;
+            }
+            return AswBlockFrontCamera.I.get(
+                    pmi.getGosPackageState(pkg.getPackageName(), UserHandle.getUserId(uid)));
         }
 
         @Override

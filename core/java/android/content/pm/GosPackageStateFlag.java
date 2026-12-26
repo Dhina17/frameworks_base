@@ -41,6 +41,7 @@ public interface GosPackageStateFlag {
     @Hide int ALLOW_CLIPBOARD_READ_NON_DEFAULT = 31;
     @Hide int ALLOW_CLIPBOARD_READ = 32;
     @Hide int SUPPRESS_CLIPBOARD_ACCESS_DENIAL_NOTIF = 33;
+    @Hide int BLOCK_FRONT_CAMERA = 34;
 
     @Hide
     @IntDef(value = {
@@ -74,6 +75,7 @@ public interface GosPackageStateFlag {
             ALLOW_CLIPBOARD_READ_NON_DEFAULT,
             ALLOW_CLIPBOARD_READ,
             SUPPRESS_CLIPBOARD_ACCESS_DENIAL_NOTIF,
+            BLOCK_FRONT_CAMERA,
     })
     @Retention(RetentionPolicy.SOURCE)
     @interface Enum {}
